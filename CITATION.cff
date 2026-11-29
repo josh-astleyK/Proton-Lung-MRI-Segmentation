@@ -16,8 +16,6 @@ authors:
     given-names: "HF"
   - family-names: "Saunders"
     given-names: "LC"
-  - family-names: "Saunders"
-    given-names: "LC"
   - family-names: "Smith"
     given-names: "LJ"
   - family-names: "Brook"
@@ -61,7 +59,7 @@ authors:
 preferred-citation:
   type: article
   title: "Implementable Deep Learning for Multi-sequence Proton MRI Lung Segmentation: A Multi-center, Multi-vendor, and Multi-disease Study"
-  journal: "Journal of magnetic resonance imaging : JMRI"
+  journal: "Journal of Magnetic Resonance Imaging"
   year: 2023
   doi: "10.1002/jmri.28643"
   authors:
@@ -77,8 +75,6 @@ preferred-citation:
       given-names: "GJ"
     - family-names: "Chan"
       given-names: "HF"
-    - family-names: "Saunders"
-      given-names: "LC"
     - family-names: "Saunders"
       given-names: "LC"
     - family-names: "Smith"

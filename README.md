@@ -1,13 +1,18 @@
 # Proton Lung MRI Segmentation
 
-Lung segmentation on multi-sequence proton (1H) MRI with a 3D convolutional neural network. This repository contains the trained model and the configuration needed to run inference.
+Trained deep learning models that segment the lungs on proton (1H) MRI. Two models are provided: a multi-sequence model (described in the paper) and an ultrashort echo time (UTE) model.
 
-> **Legacy software.** The model uses [NiftyNet](https://github.com/NifTK/NiftyNet) with TensorFlow 1.15, both of
-> which are no longer maintained. Use Linux x86_64. Installation from `environment.yml` and CPU inference were
-> checked on Linux using synthetic images; GPU inference has not been re-tested. The standard TensorFlow 1.15
-> package does not run on Apple silicon.
+## Paper
 
-## Installation
+If you use this model, please cite:
+
+Astley JR, Biancardi AM, Hughes PJC, Marshall H, Collier GJ, Chan HF, Saunders LC, Smith LJ, Brook ML, Thompson R, Rowland-Jones S, Skeoch S, Bianchi SM, Hatton MQ, Rahman NM, Ho LP, Brightling CE, Wain LV, Singapuri A, Evans RA, Moss AJ, McCann GP, Neubauer S, Raman B, C-MORE/PHOSP-COVID Collaborative Group, Wild JM, Tahir BA. **Implementable Deep Learning for Multi-sequence Proton MRI Lung Segmentation: A Multi-center, Multi-vendor, and Multi-disease Study**. *Journal of Magnetic Resonance Imaging*, 2023. [https://doi.org/10.1002/jmri.28643](https://doi.org/10.1002/jmri.28643)
+
+The model runs with NiftyNet and TensorFlow 1.15, which are no longer maintained. Use **Linux (x86_64)**. The instructions below were checked on Linux using a CPU.
+
+## 1. Install
+
+You need [conda](https://docs.conda.io) and [Git LFS](https://git-lfs.com) (the trained model is stored with Git LFS).
 
 ```bash
 git lfs install
@@ -17,42 +22,44 @@ conda env create -f environment.yml
 conda activate proton-lung-mri-segmentation
 ```
 
-A CPU is used by default. For GPU inference install `tensorflow-gpu==1.15.*` with a matching CUDA toolkit and set
-`num_gpus` in `config_inference.ini`.
+## 2. Prepare your images
 
-## Usage
+Put your proton lung MRI scans in a folder called `input/` (or `input_ute/` for the UTE model), one 3D NIfTI file (`.nii` or `.nii.gz`) per scan.
 
-Proton lung MRI as NIfTI files in `input/`.
+## 3. Run inference
+
+From the repository folder:
 
 ```bash
 bash run_inference.sh
 ```
 
-Segmentations are written to `output/` as `window_seg_<subject>__niftynet_out.nii.gz` (1 = segmented region).
-NiftyNet also writes file lists and logs into `model/`; delete `model/*.csv` before running on a new set of files.
+Each segmentation is saved as `output/window_seg_<file name>__niftynet_out.nii.gz` (1 = lung, 0 = background).
 
-## Ultrashort echo time (UTE) model
+Before running on a different set of images, delete the file lists left by the previous run:
 
-A second model for UTE lung MRI is provided in `model_ute/`. It is not described in a separate paper. Place scans
-in `input_ute/` and run:
+```bash
+rm -f model/*.csv
+```
+
+### UTE model
+
+Place UTE scans in `input_ute/` and run:
 
 ```bash
 bash run_inference.sh config_inference_ute.ini
 ```
 
-Segmentations are written to `output_ute/`. This model uses a 256 x 256 x 256 inference window, so it needs
-considerably more memory and time than the multi-sequence model. A CPU test on a synthetic image used about 19 GB of RAM and took about 19 minutes on 8 cores.
+Results are saved to `output_ute/`. Delete `model_ute/*.csv` before running on a different set of images. This model
+needs much more memory: a CPU test used about 19 GB of RAM and took about 19 minutes on 8 cores. It is not
+described in a separate paper.
 
 ## Troubleshooting
 
-For anisotropic or unusually formatted images, try changing `border` (for example `(8, 8, 8)`),
-`spatial_window_size`, `axcodes` or `volume_padding_size` in `config_inference.ini`.
+If a result looks poor, for example with very anisotropic or unusually formatted images, try changing these
+settings in the configuration file: `border` (for example `(8, 8, 8)`), `spatial_window_size`, `axcodes` or
+`volume_padding_size`. Each image must be at least as large as the inference window after resampling to 1 mm.
 
 ## Intended use
 
-Research use only. Not a medical device and not for clinical decision-making. The model was trained at the
-University of Sheffield; check the paper for the data it was developed on.
-
-## Paper
-
-Astley JR, Biancardi AM, Hughes PJC, Marshall H, Collier GJ, Chan HF, Saunders LC, Saunders LC, Smith LJ, Brook ML, Thompson R, Rowland-Jones S, Skeoch S, Bianchi SM, Hatton MQ, Rahman NM, Ho LP, Brightling CE, Wain LV, Singapuri A, Evans RA, Moss AJ, McCann GP, Neubauer S, Raman B, C-MORE/PHOSP-COVID Collaborative Group, Wild JM, Tahir BA. **Implementable Deep Learning for Multi-sequence Proton MRI Lung Segmentation: A Multi-center, Multi-vendor, and Multi-disease Study**. *Journal of magnetic resonance imaging : JMRI*, 2023. https://doi.org/10.1002/jmri.28643
+Research use only. This is not a medical device and must not be used for clinical decision-making.
