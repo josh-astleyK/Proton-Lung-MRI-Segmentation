@@ -60,6 +60,10 @@ If a result looks poor, for example with very anisotropic or unusually formatted
 settings in the configuration file: `border` (for example `(8, 8, 8)`), `spatial_window_size`, `axcodes` or
 `volume_padding_size`. Each image must be at least as large as the inference window after resampling to 1 mm.
 
+## Testing
+
+Installation and inference with both models were tested on Linux (CPU) using synthetic images.
+
 ## Intended use
 
 Research use only. This is not a medical device and must not be used for clinical decision-making.
