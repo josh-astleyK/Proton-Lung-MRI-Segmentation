@@ -8,7 +8,7 @@ If you use this model, please cite:
 
 Astley JR, Biancardi AM, Hughes PJC, Marshall H, Collier GJ, Chan HF, Saunders LC, Smith LJ, Brook ML, Thompson R, Rowland-Jones S, Skeoch S, Bianchi SM, Hatton MQ, Rahman NM, Ho LP, Brightling CE, Wain LV, Singapuri A, Evans RA, Moss AJ, McCann GP, Neubauer S, Raman B, C-MORE/PHOSP-COVID Collaborative Group, Wild JM, Tahir BA. **Implementable Deep Learning for Multi-sequence Proton MRI Lung Segmentation: A Multi-center, Multi-vendor, and Multi-disease Study**. *Journal of Magnetic Resonance Imaging*, 2023. [https://doi.org/10.1002/jmri.28643](https://doi.org/10.1002/jmri.28643)
 
-The model runs with NiftyNet and TensorFlow 1.15, which are no longer maintained. Use **Linux (x86_64)**. The instructions below were checked on Linux using a CPU.
+The model runs with NiftyNet and TensorFlow 1.15, which are no longer maintained. Use **Linux (x86_64)**.
 
 ## 1. Install
 
@@ -51,7 +51,7 @@ bash run_inference.sh config_inference_ute.ini
 ```
 
 Results are saved to `output_ute/`. Delete `model_ute/*.csv` before running on a different set of images. This model
-needs much more memory: a CPU test used about 19 GB of RAM and took about 19 minutes on 8 cores. It is not
+needs much more memory than the multi-sequence model (about 19 GB of RAM) and is slow on a CPU. It is not
 described in a separate paper.
 
 ## Troubleshooting
